@@ -158,7 +158,8 @@ def daily_revenue(days=14):
 
 def vehicle_type_distribution():
     return run_query("""
-        SELECT vehicle_type, COUNT(*) AS cnt
-        FROM parking_record
-        GROUP BY vehicle_type
+        SELECT v.vehicle_type, COUNT(*) AS cnt
+        FROM parking_record pr
+        JOIN vehicle v ON pr.vehicle_id = v.vehicle_id
+        GROUP BY v.vehicle_type
     """)
